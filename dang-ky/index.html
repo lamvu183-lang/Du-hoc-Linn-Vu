@@ -97,7 +97,10 @@ header nav a:hover{background:#ffffff22}
 .agree{grid-column:1/-1;display:flex;gap:12px;align-items:flex-start;font-weight:500}.agree input{width:22px;height:22px;margin:2px 0 0;flex:none;accent-color:var(--sea)}
 .note{grid-column:1/-1;margin:0;color:var(--muted);background:var(--sea2);border-radius:12px;padding:12px 14px;font-size:15px}
 .ups{display:grid;gap:12px}
-.up{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.up{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;align-items:start;border:1px solid var(--line);border-radius:12px;padding:16px}
+.up .st{font-size:13px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--sea2);color:var(--muted);white-space:nowrap}.up .st.ok{background:var(--sea);color:#fff}
+.up .opt{display:block;font-size:13px;color:var(--muted);font-weight:500}
+.up .acts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}
 .up b{font-size:15px}.up small{grid-column:1/-1;color:var(--muted)}
 .up .pick{min-height:42px;padding:0 16px;font-size:14px;background:var(--sea2)}
 .up ul{grid-column:1/-1;list-style:none;margin:0;padding:0;display:grid;gap:6px}
@@ -123,17 +126,24 @@ header nav a:hover{background:#ffffff22}
         <label class="s2">Số hộ chiếu (nếu có)<input id="passportNo"></label>
         <label class="s6">Địa chỉ thường trú<input id="home" placeholder="Số nhà, xã/phường, tỉnh/thành" autocomplete="street-address"></label>
         <label class="s6">Zalo / Facebook<input id="zalo" placeholder="Số Zalo hoặc link Facebook"></label>
-        <p class="sec">Phụ huynh</p>
-        <label>Họ tên phụ huynh<input id="parent"></label>
-        <label>SĐT phụ huynh<input id="parentPhone" type="tel"></label>
+        <p class="sec">Bố</p>
+        <label class="s2">Họ tên bố<input id="fatherName"></label>
+        <label class="s2">SĐT bố<input id="fatherPhone" type="tel"></label>
+        <label class="s2">Số CCCD của bố<input id="fatherCccd" inputmode="numeric"></label>
+        <p class="sec">Mẹ</p>
+        <label class="s2">Họ tên mẹ<input id="motherName"></label>
+        <label class="s2">SĐT mẹ<input id="motherPhone" type="tel"></label>
+        <label class="s2">Số CCCD của mẹ<input id="motherCccd" inputmode="numeric"></label>
       </div>
 
       <div class="fb" data-step="1" hidden>
         <label>Trình độ cao nhất <span class="req">*</span><select id="eduLevel" required><option value="">-- Chọn --</option><option>Đang học THPT</option><option>Tốt nghiệp THPT</option><option>Cao đẳng</option><option>Đại học</option><option>Thạc sĩ</option></select></label>
         <label>Năm tốt nghiệp (hoặc dự kiến)<input id="gradYear" inputmode="numeric" placeholder="2026"></label>
         <label class="s6">Trường đã / đang học <span class="req">*</span><input id="eduSchool" required placeholder="THPT …, Đại học …"></label>
-        <label>Điểm trung bình (GPA)<input id="gpa" placeholder="Ví dụ: 7.8 / 10"></label>
-        <label>Ngành đã học (nếu có)<input id="eduMajor"></label>
+        <label class="s2">Điểm TB lớp 10 <span class="req">*</span><input id="gpa10" required inputmode="decimal" placeholder="VD: 7.8"></label>
+        <label class="s2">Điểm TB lớp 11 <span class="req">*</span><input id="gpa11" required inputmode="decimal" placeholder="VD: 8.0"></label>
+        <label class="s2">Điểm TB lớp 12 <span class="req">*</span><input id="gpa12" required placeholder="Chưa có thì ghi: chưa có"></label>
+        <label class="s6">Ngành đã học (nếu học CĐ / ĐH)<input id="eduMajor"></label>
         <p class="sec">Ngoại ngữ</p>
         <label>Tiếng Trung<select id="tocflLv"><option value="">Chưa học</option><option>Đang học</option><option>TOCFL A1</option><option>TOCFL A2</option><option>TOCFL B1</option><option>TOCFL B2</option><option>TOCFL C1 trở lên</option><option>HSK (ghi cấp ở ô bên)</option></select></label>
         <label>Ghi chú tiếng Trung<input id="chineseNote" placeholder="Ví dụ: đã học 3 tháng, HSK 3…"></label>
@@ -147,12 +157,12 @@ header nav a:hover{background:#ffffff22}
         <label>Trường muốn học (nếu có)<input id="school"></label>
         <label>Khu vực muốn học<select id="region"><option value="">Không quan trọng</option><option>Miền Bắc (Đài Bắc, Tân Bắc, Đào Viên…)</option><option>Miền Trung (Đài Trung…)</option><option>Miền Nam (Cao Hùng, Đài Nam…)</option></select></label>
         <label>Ngân sách gia đình / năm<select id="budget"><option value="">-- Chọn --</option><option>Dưới 100 triệu</option><option>100 – 200 triệu</option><option>200 – 300 triệu</option><option>Trên 300 triệu</option><option>Cần tư vấn thêm</option></select></label>
-        <label>Em biết Linn qua đâu?<select id="source"><option value="">-- Chọn --</option><option>Facebook</option><option>Zalo</option><option>TikTok</option><option>Bạn bè giới thiệu</option><option>Học sinh lớp tiếng Trung</option><option>Khác</option></select></label>
+        <label>Em biết Linn qua đâu?<input id="source" placeholder="Facebook, bạn bè giới thiệu, tên người giới thiệu…"></label>
         <label class="s6">Em muốn hỏi thêm điều gì?<textarea id="wish" rows="4"></textarea></label>
       </div>
 
       <div class="fb" data-step="3" hidden>
-        <p class="s6 note">Chụp rõ, đủ 4 góc, không lóa. Nhận ảnh (JPG, PNG) hoặc PDF, mỗi file tối đa 10 MB. Chưa có giấy tờ nào thì em bỏ qua, gửi bổ sung sau cũng được.</p>
+        <p class="s6 note">Bấm <b>📷 Chụp ảnh</b> để chụp bằng điện thoại, hoặc <b>📁 Chọn file</b> để chọn ảnh / PDF có sẵn. Chụp rõ, đủ 4 góc, không lóa. Giấy tờ nhiều trang thì chụp từng trang, web sẽ <b>tự gộp thành 1 file PDF và đặt tên theo mục</b>. Chưa có giấy tờ nào thì bỏ qua, gửi bổ sung sau cũng được.</p>
         <div class="ups s6" id="ups"></div>
       </div>
 
@@ -174,6 +184,7 @@ header nav a:hover{background:#ffffff22}
   </div>
 </main>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import{getFirestore,collection,addDoc}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
@@ -184,16 +195,53 @@ const DRIVE_URL="https://script.google.com/macros/s/AKfycbxR9NB70uj6n_tBNVyA1PjO
 // =============================================
 const $=id=>document.getElementById(id);
 const STEPS=[["Thông tin cá nhân","Thông tin của em và gia đình"],["Học vấn & Ngoại ngữ","Trường lớp, điểm số, chứng chỉ"],["Nguyện vọng","Hệ học, ngành và kỳ nhập học"],["Giấy tờ","Tải ảnh chụp hoặc bản scan"],["Xem lại & Gửi","Kiểm tra lại trước khi gửi"]];
-const DOCS=[["passport","Hộ chiếu","Trang có ảnh"],["cccdScan","CCCD","Chụp cả mặt trước và mặt sau"],["photo","Ảnh thẻ","Nền trắng, chụp trong 6 tháng gần đây"],["diploma","Bằng tốt nghiệp","Hoặc giấy chứng nhận tốt nghiệp tạm thời"],["transcript","Học bạ / bảng điểm","Đủ các trang có điểm"],["tocfl","Chứng chỉ TOCFL / HSK",""],["english","Chứng chỉ tiếng Anh","IELTS, TOEIC…"],["other","Giấy tờ khác","Ghi tên giấy tờ ở ô bên dưới"]];
+const DOCS=[
+ ["photo","01 Ảnh thẻ","Ảnh thẻ","","Nền trắng, rõ mặt, chụp trong 6 tháng gần đây.","img"],
+ ["passport","02 Hộ chiếu","Hộ chiếu","Có thì gửi","Trang có ảnh, rõ đủ 4 góc. Chưa làm hộ chiếu thì bỏ qua.","pdf"],
+ ["idcard","03 VNeID - Căn cước","VNeID cấp độ 2 hoặc căn cước 2 mặt","","Chụp màn hình VNeID mức 2, hoặc chụp đủ mặt trước và mặt sau căn cước.","pdf"],
+ ["gpa3","04 Điểm TB 3 năm THPT","Ảnh chụp điểm TB 3 năm THPT trên hệ thống Bộ GD&ĐT","","Chụp màn hình trang tra cứu, thấy rõ họ tên và điểm TB lớp 10, 11, 12.","pdf"],
+ ["finance","05 Chứng minh tài chính","Chứng minh tài chính + Giấy khai sinh","","Sổ tiết kiệm / xác nhận số dư thấy rõ tên chủ sổ, số tiền, dấu ngân hàng. Sổ đứng tên bố hoặc mẹ thì chụp kèm giấy khai sinh của em (để chứng minh quan hệ); sổ tên em thì không cần. Web tự gộp tất cả thành 1 file PDF.","pdf"],
+ ["cert","06 Chứng chỉ ngoại ngữ","Chứng chỉ ngoại ngữ (TOCFL / HSK / IELTS)","Có thì gửi, không bắt buộc","","pdf"],
+ ["other","07 Giấy tờ khác","Giấy tờ khác (giấy khen, chứng chỉ, bằng / bảng điểm CĐ-ĐH…)","Có thì gửi, không bắt buộc","Nhiều giấy khác nhau thì chọn nhiều file, mỗi file lưu riêng.","each"],
+ ["diploma","08 Bằng tốt nghiệp THPT","Bằng tốt nghiệp THPT (đã có tem vàng)","","Bản đã dịch công chứng và có tem vàng, rõ đủ 4 góc.","pdf"],
+ ["transcript","09 Học bạ THPT","Học bạ THPT (đã có tem vàng)","","Đủ các trang, bản đã dịch công chứng và có tem vàng.","pdf"]];
 const picked={};DOCS.forEach(d=>picked[d[0]]=[]);
 const MAXB=10*1024*1024,OKT=/^(image\/(jpeg|png|webp|heic|heif)|application\/pdf)$/;
-$("ups").innerHTML=DOCS.map(([k,n,h])=>`<div class="up" data-k="${k}"><b>${n}</b><button type="button" class="pick">+ Chọn file</button>${h?`<small>${h}</small>`:""}${k==="other"?'<input type="text" id="otherName" placeholder="Tên giấy tờ (ví dụ: giấy khai sinh)">':""}<input type="file" hidden multiple accept="image/*,application/pdf"><ul></ul></div>`).join("");
-const drawUp=k=>{const ul=document.querySelector(`.up[data-k=${k}] ul`);ul.innerHTML="";picked[k].forEach((f,i)=>{const li=document.createElement("li"),sp=document.createElement("span"),b=document.createElement("button");sp.textContent=f.name+" · "+(f.size/1048576).toFixed(1)+" MB";b.type="button";b.textContent="Bỏ";b.onclick=()=>{picked[k].splice(i,1);drawUp(k)};li.append(sp,b);ul.append(li)})};
-$("ups").addEventListener("click",e=>{const b=e.target.closest(".pick");if(b)b.parentElement.querySelector("input[type=file]").click()});
+$("ups").innerHTML=DOCS.map(([k,,t,opt,h])=>`<div class="up" data-k="${k}"><div><b>${t}</b>${opt?`<span class="opt">${opt}</span>`:""}</div><span class="st">Chưa gửi</span>${h?`<small>${h}</small>`:""}<div class="acts"><button type="button" class="pick" data-cam>📷 Chụp ảnh</button><button type="button" class="pick">📁 Chọn file</button></div><input type="file" hidden data-cam accept="image/*" capture="environment"><input type="file" hidden data-pick multiple accept="image/*,application/pdf"><ul></ul></div>`).join("");
+const typeOf=f=>f.type||(/\.pdf$/i.test(f.name)?"application/pdf":/\.hei[cf]$/i.test(f.name)?"image/heic":"");
+const drawUp=k=>{const box=document.querySelector(`.up[data-k=${k}]`),ul=box.querySelector("ul"),st=box.querySelector(".st");ul.innerHTML="";
+  picked[k].forEach((f,i)=>{const li=document.createElement("li"),sp=document.createElement("span"),b=document.createElement("button");sp.textContent=(typeOf(f)==="application/pdf"?"📄 ":"🖼 ")+(f.name||"Ảnh chụp")+" · "+(f.size/1048576).toFixed(1)+" MB";b.type="button";b.textContent="Bỏ";b.onclick=()=>{picked[k].splice(i,1);drawUp(k)};li.append(sp,b);ul.append(li)});
+  const n=picked[k].length;st.textContent=n?`Đã chọn ${n} file`:"Chưa gửi";st.classList.toggle("ok",!!n)};
+$("ups").addEventListener("click",e=>{const b=e.target.closest(".pick");if(b)b.closest(".up").querySelector(b.hasAttribute("data-cam")?"input[data-cam]":"input[data-pick]").click()});
 $("ups").addEventListener("change",e=>{const inp=e.target;if(inp.type!=="file")return;const k=inp.closest(".up").dataset.k;let bad=[];
-  [...inp.files].forEach(f=>{const t=f.type||(/\.pdf$/i.test(f.name)?"application/pdf":/\.hei[cf]$/i.test(f.name)?"image/heic":"");if(!OKT.test(t))bad.push(f.name+" (sai định dạng)");else if(f.size>MAXB&&!/^image\/(jpeg|png|webp)/.test(t))bad.push(f.name+" (quá 10 MB)");else picked[k].push(f)});
+  [...inp.files].forEach(f=>{const t=typeOf(f);if(!OKT.test(t))bad.push(f.name+" (sai định dạng)");else if(t==="application/pdf"&&f.size>MAXB)bad.push(f.name+" (PDF quá 10 MB)");else picked[k].push(f)});
   inp.value="";drawUp(k);$("err").textContent=bad.length?"Không nhận: "+bad.join(", "):""});
-const shrink=f=>new Promise(res=>{if(!/^image\/(jpeg|png|webp)/.test(f.type)||f.size<1.5e6)return res(f);const img=new Image(),u=URL.createObjectURL(f);img.onload=()=>{const r=Math.min(1,2400/Math.max(img.width,img.height)),c=document.createElement("canvas");c.width=Math.round(img.width*r);c.height=Math.round(img.height*r);c.getContext("2d").drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>res(b&&b.size<f.size?new File([b],f.name.replace(/\.\w+$/,"")+".jpg",{type:"image/jpeg"}):f),"image/jpeg",.85)};img.onerror=()=>{URL.revokeObjectURL(u);res(f)};img.src=u});
+const loadImg=f=>new Promise((res,rej)=>{const u=URL.createObjectURL(f),img=new Image();img.onload=()=>{res(img)};img.onerror=()=>{URL.revokeObjectURL(u);rej(new Error("img"))};img.src=u});
+const toJpeg=async(f,max)=>{const img=await loadImg(f);const r=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight)),c=document.createElement("canvas");c.width=Math.round(img.naturalWidth*r);c.height=Math.round(img.naturalHeight*r);c.getContext("2d").drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(img.src);return c};
+const canvasBlob=c=>new Promise(r=>c.toBlob(r,"image/jpeg",.85));
+async function shrink(f){if(!/^image\/(jpeg|png|webp)/.test(typeOf(f))||f.size<1.5e6)return f;try{const b=await canvasBlob(await toJpeg(f,2400));return b&&b.size<f.size?new File([b],"anh.jpg",{type:"image/jpeg"}):f}catch{return f}}
+async function imagesToPdf(files){
+  const{jsPDF}=window.jspdf;let pdf=null;
+  for(const f of files){const c=await toJpeg(f,1800),land=c.width>c.height,o=land?"l":"p";
+    if(!pdf)pdf=new jsPDF({orientation:o,unit:"mm",format:"a4"});else pdf.addPage("a4",o);
+    const W=pdf.internal.pageSize.getWidth(),H=pdf.internal.pageSize.getHeight(),m=8,sc=Math.min((W-2*m)/c.width,(H-2*m)/c.height),w=c.width*sc,h=c.height*sc;
+    pdf.addImage(c.toDataURL("image/jpeg",.8),"JPEG",(W-w)/2,(H-h)/2,w,h)}
+  return new File([pdf.output("blob")],"gop.pdf",{type:"application/pdf"})}
+// Gom file của từng mục thành các file sẽ gửi: [{label,file,ext}]
+async function prepare(){
+  const out=[];
+  for(const[k,label,,,,kind]of DOCS){
+    const fs0=picked[k];if(!fs0.length)continue;
+    const pdfs=fs0.filter(f=>typeOf(f)==="application/pdf"),imgs=fs0.filter(f=>typeOf(f)!=="application/pdf");
+    const drawable=[],raw=[];for(const f of imgs)(/^image\/(jpeg|png|webp)/.test(typeOf(f))?drawable:raw).push(f);
+    const items=[];
+    if(kind==="img"){for(const f of imgs)items.push(await shrink(f))}
+    else if(kind==="each"){for(const f of drawable)items.push(await imagesToPdf([f]));items.push(...raw)}
+    else{if(drawable.length)items.push(await imagesToPdf(drawable));items.push(...raw)}
+    items.push(...pdfs);
+    items.forEach((f,i)=>{const t=typeOf(f),ext=t==="application/pdf"?"pdf":t==="image/jpeg"?"jpg":t.split("/")[1];if(f.size>MAXB)throw new Error(`File mục "${label}" vượt 10 MB, em chụp ít trang hơn hoặc nén lại`);out.push({k,label,file:f,type:t,ext,n:items.length>1?` (${i+1})`:""})});
+  }
+  return out}
 const b64=f=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(",")[1]);r.onerror=rej;r.readAsDataURL(f)});
 async function drive(body){const r=await fetch(DRIVE_URL,{method:"POST",body:JSON.stringify(body)});const j=await r.json();if(!j.ok)throw new Error(j.error||"drive");return j}
 const panes=[...document.querySelectorAll("[data-step]")];
@@ -226,7 +274,7 @@ function review(){
   });
   const s=document.createElement("section"),h=document.createElement("h3"),b=document.createElement("button"),dl=document.createElement("dl");
   h.textContent="Giấy tờ";b.type="button";b.textContent="Sửa";b.onclick=()=>show(3);h.append(b);
-  let any=0;DOCS.forEach(([k,n])=>{if(!picked[k].length)return;any=1;const dt=document.createElement("dt"),dd=document.createElement("dd");dt.textContent=k==="other"&&$("otherName").value.trim()?$("otherName").value.trim():n;dd.textContent=picked[k].length+" file";dl.append(dt,dd)});
+  let any=0;DOCS.forEach(([k,,n])=>{if(!picked[k].length)return;any=1;const dt=document.createElement("dt"),dd=document.createElement("dd");dt.textContent=n;dd.textContent=picked[k].length+" file";dl.append(dt,dd)});
   if(!any){const dd=document.createElement("dd");dd.textContent="Chưa tải giấy tờ nào (có thể gửi bổ sung sau)";dl.append(dd)}
   s.append(h,dl);$("rev").append(s);
 }
@@ -240,17 +288,17 @@ $("f").addEventListener("submit",async e=>{
   const data={stage:"moi",origin:"Web",created:today,updated:today,docs:{},pay:[],files:[]};
   fields.forEach(f=>{const v=f.value.trim();if(v)data[f.id]=(f.id==="passportName"?v.toUpperCase():v).slice(0,f.tagName==="TEXTAREA"?2000:200)});
   const btn=$("next");btn.disabled=true;$("back").disabled=true;$("err").textContent="";
-  const list=[];DOCS.forEach(([k,n])=>picked[k].forEach(f=>list.push([k,k==="other"&&$("otherName").value.trim()?$("otherName").value.trim().slice(0,60):n,f])));
   try{
-    if(list.length){
+    if(DOCS.some(d=>picked[d[0]].length)){
       if(!/^https:\/\/script\.google\.com\//.test(DRIVE_URL))throw new Error("Chưa cài nơi lưu giấy tờ");
+      btn.textContent="Đang chuẩn bị giấy tờ…";
+      const list=await prepare(),who=(data.passportName||data.name||"HOC SINH").slice(0,60);
       let folder=null;
       for(let i=0;i<list.length;i++){
-        const[k,label,f0]=list[i];btn.textContent=`Đang tải giấy tờ ${i+1}/${list.length}…`;
-        const f=await shrink(f0);
-        const j=await drive({folderId:folder?.id,student:data.name,phone:data.phone,file:{label,name:f.name,type:f.type||"application/pdf",data:await b64(f)}});
-        folder={id:j.folderId,url:j.folderUrl};data.files.push({label,name:j.file.name,url:j.file.url});
-        if(!["other","cccdScan"].includes(k))data.docs[k==="english"?"englishCert":k]=true;
+        const it=list[i];btn.textContent=`Đang tải giấy tờ ${i+1}/${list.length}…`;
+        const j=await drive({folderId:folder?.id,student:data.name,phone:data.phone,file:{label:it.label,name:`${who}${it.n}.${it.ext}`,type:it.type,data:await b64(it.file)}});
+        folder={id:j.folderId,url:j.folderUrl};data.files.push({label:it.label,name:j.file.name,url:j.file.url});
+        const map={photo:"photo",passport:"passport",idcard:"idcard",gpa3:"gpa3",finance:"finance",cert:"tocfl",diploma:"diploma",transcript:"transcript"};if(map[it.k])data.docs[map[it.k]]=true;
       }
       data.driveFolder=folder.url;
     }

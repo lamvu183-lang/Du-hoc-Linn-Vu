@@ -140,11 +140,11 @@ const DOMAIN = "duhoc-linnvu.web";
 
 const STAGES=[["moi","Hồ sơ mới (web)"],["tu-van","Tư vấn"],["hoc-tieng","Học tiếng"],["ho-so","Làm hồ sơ"],["nop-truong","Nộp trường"],["visa","Visa"],["da-bay","Đã bay"],["dung","Tạm dừng"]];
 const PROGRAMS=["Học tiếng (華語中心)","Hệ 1+4","Đại học","Vừa học vừa làm","Thạc sĩ","Chưa biết, cần tư vấn","Khác"];
-const DOCS=[["passport","Hộ chiếu"],["photo","Ảnh thẻ"],["diploma","Bằng tốt nghiệp"],["transcript","Học bạ / bảng điểm"],["translate","Dịch thuật"],["notary","Công chứng"],["legal","Hợp pháp hóa lãnh sự"],["finance","Chứng minh tài chính"],["health","Khám sức khỏe"],["tocfl","Chứng chỉ TOCFL"],["englishCert","Chứng chỉ tiếng Anh"],["plan","Kế hoạch học tập (讀書計畫)"],["bio","Tự truyện (自傳)"],["rec","Thư giới thiệu"]];
+const DOCS=[["photo","Ảnh thẻ"],["passport","Hộ chiếu"],["idcard","VNeID mức 2 / căn cước 2 mặt"],["gpa3","Ảnh điểm TB 3 năm (Bộ GD&ĐT)"],["diploma","Bằng tốt nghiệp"],["transcript","Học bạ / bảng điểm"],["translate","Dịch thuật"],["notary","Công chứng"],["legal","Hợp pháp hóa lãnh sự"],["finance","Chứng minh tài chính"],["health","Khám sức khỏe"],["tocfl","Chứng chỉ TOCFL"],["englishCert","Chứng chỉ tiếng Anh"],["plan","Kế hoạch học tập (讀書計畫)"],["bio","Tự truyện (自傳)"],["rec","Thư giới thiệu"]];
 const RESULT=["","Đang chờ","Đậu","Trượt"];
 const TABS=[
- ["info","Thông tin",[["name","Họ và tên","text",1],["passportName","Tên theo hộ chiếu","text"],["zh","Tên tiếng Trung","text"],["dob","Ngày sinh","date"],["gender","Giới tính","text"],["phone","Điện thoại","tel"],["zalo","Zalo / Facebook","text"],["email","Email","email"],["cccd","CCCD","text"],["passportNo","Số hộ chiếu","text"],["home","Địa chỉ thường trú","text"],["parent","Phụ huynh","text"],["parentPhone","SĐT phụ huynh","tel"],["stage","Giai đoạn","stage"],["source","Nguồn (biết qua đâu)","text"],["notes","Ghi chú","area"]]],
- ["edu","Học vấn",[["eduLevel","Trình độ cao nhất","text"],["eduSchool","Trường đã học","text"],["gradYear","Năm tốt nghiệp","text"],["gpa","Điểm trung bình","text"],["eduMajor","Ngành đã học","text"],["english","Tiếng Anh","text"],["chineseNote","Ghi chú tiếng Trung","text"],["region","Khu vực muốn học","text"],["budget","Ngân sách / năm","text"],["wish","Học sinh hỏi thêm","area"]]],
+ ["info","Thông tin",[["name","Họ và tên","text",1],["passportName","Tên theo hộ chiếu","text"],["zh","Tên tiếng Trung","text"],["dob","Ngày sinh","date"],["gender","Giới tính","text"],["phone","Điện thoại","tel"],["zalo","Zalo / Facebook","text"],["email","Email","email"],["cccd","CCCD","text"],["passportNo","Số hộ chiếu","text"],["home","Địa chỉ thường trú","text"],["fatherName","Họ tên bố","text"],["fatherPhone","SĐT bố","tel"],["fatherCccd","CCCD của bố","text"],["motherName","Họ tên mẹ","text"],["motherPhone","SĐT mẹ","tel"],["motherCccd","CCCD của mẹ","text"],["stage","Giai đoạn","stage"],["source","Nguồn (biết qua đâu)","text"],["notes","Ghi chú","area"]]],
+ ["edu","Học vấn",[["eduLevel","Trình độ cao nhất","text"],["eduSchool","Trường đã học","text"],["gradYear","Năm tốt nghiệp","text"],["gpa10","Điểm TB lớp 10","text"],["gpa11","Điểm TB lớp 11","text"],["gpa12","Điểm TB lớp 12","text"],["eduMajor","Ngành đã học","text"],["english","Tiếng Anh","text"],["chineseNote","Ghi chú tiếng Trung","text"],["region","Khu vực muốn học","text"],["budget","Ngân sách / năm","text"],["wish","Học sinh hỏi thêm","area"]]],
  ["docs","Giấy tờ",[["files","","files"],["docs","","docs"],["docNotes","Ghi chú giấy tờ","area"]]],
  ["school","Trường",[["program","Hệ","program"],["school","Trường","text"],["major","Ngành / khoa","text"],["intake","Kỳ nhập học","text"],["tocflLv","Trình độ TOCFL","text"],["appDate","Ngày nộp hồ sơ trường","date"],["interview","Ngày phỏng vấn trường","date"],["result","Kết quả","result"],["admitDate","Ngày có giấy báo","date"],["school2","Trường dự phòng","text"]]],
  ["visa","Visa & bay",[["visaSubmit","Ngày nộp visa","date"],["visaInterview","Ngày phỏng vấn visa","date"],["visaResult","Kết quả visa","result"],["flight","Ngày bay","date"],["flightInfo","Chuyến bay / giờ bay","text"],["pickup","Người đón ở Đài Loan","text"],["visaNotes","Ghi chú","area"]]],
@@ -171,7 +171,7 @@ function stats(){
 }
 function rows(){
   const q=$("q").value.trim().toLowerCase(),fp=$("fp").value;
-  const v=list.filter(s=>(!filter||(s.stage||"tu-van")===filter)&&(!fp||s.program===fp)&&(!q||[s.name,s.zh,s.phone,s.school,s.major,s.zalo].join(" ").toLowerCase().includes(q)));
+  const v=list.filter(s=>(!filter||(s.stage||"tu-van")===filter)&&(!fp||s.program===fp)&&(!q||[s.name,s.passportName,s.zh,s.phone,s.school,s.major,s.zalo,s.fatherName,s.motherName].join(" ").toLowerCase().includes(q)));
   $("rows").innerHTML=v.map(s=>{const dc=docCount(s),d=debtOf(s),fee=+s.fee||0;return `<tr data-id="${esc(s.id)}" tabindex="0">
    <td data-l="Học sinh"><b>${esc(s.name)||"(chưa có tên)"}</b><small>${esc(s.phone)}${s.zh?" · "+esc(s.zh):""}</small></td>
    <td data-l="Hệ · Trường">${esc(s.program)}<small>${esc(s.school)}${s.result?" · "+esc(s.result):""}</small></td>
@@ -249,7 +249,7 @@ $("rows").addEventListener("keydown",e=>{if(e.key==="Enter"){const tr=e.target.c
 $("stats").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(!b)return;filter=b.dataset.f;render()});
 $("q").addEventListener("input",rows);$("fp").addEventListener("change",rows);
 $("exp").onclick=async()=>{
-  const cols=[["name","Họ tên"],["zh","Tên TQ"],["dob","Ngày sinh"],["phone","SĐT"],["zalo","Zalo"],["email","Email"],["parent","Phụ huynh"],["parentPhone","SĐT PH"],["program","Hệ"],["school","Trường"],["major","Ngành"],["intake","Kỳ"],["result","Kết quả"],["visaResult","Visa"],["flight","Ngày bay"],["fee","Tổng phí"]];
+  const cols=[["name","Họ tên"],["zh","Tên TQ"],["dob","Ngày sinh"],["phone","SĐT"],["zalo","Zalo"],["email","Email"],["fatherName","Bố"],["fatherPhone","SĐT bố"],["motherName","Mẹ"],["motherPhone","SĐT mẹ"],["program","Hệ"],["school","Trường"],["major","Ngành"],["intake","Kỳ"],["result","Kết quả"],["visaResult","Visa"],["flight","Ngày bay"],["fee","Tổng phí"]];
   const q=v=>'"'+String(v??"").replace(/"/g,'""')+'"';
   const csv=[cols.map(c=>q(c[1])).concat(['"Giai đoạn"','"Đã thu"','"Còn nợ"']).join(","),...list.map(s=>cols.map(c=>q(s[c[0]])).concat([q(stageName(s.stage)),paidOf(s),debtOf(s)]).join(","))].join("\n");
   try{await navigator.clipboard.writeText(csv);$("exp").textContent="Đã sao chép ✓"}catch{$("exp").textContent="Không sao chép được"}

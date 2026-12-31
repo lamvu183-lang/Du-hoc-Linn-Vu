@@ -39,7 +39,7 @@ header button{background:#fff;color:var(--sea);border:0}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;text-align:left;min-height:0;font-weight:400}
 .stat b{display:block;font-size:26px;line-height:1.1}.stat span{color:var(--muted);font-size:13px}
 .stat[aria-pressed=true]{border-color:var(--sea);box-shadow:inset 0 0 0 1px var(--sea);background:var(--sea2)}
-.stat.money{grid-column:span 2}.stat.money b{color:var(--red);font-size:22px;white-space:nowrap}
+.stat.money{grid-column:span 2}.stat[data-f=moi] b{color:var(--red)}.stat.money b{color:var(--red);font-size:22px;white-space:nowrap}
 .bar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}.bar input{flex:1 1 260px}.bar select{flex:0 1 200px}
 #msg{color:var(--muted);padding:6px 0}
 </style>
@@ -104,6 +104,7 @@ label{display:block;font-size:13px;color:var(--muted);font-weight:600}label inpu
 .sum{display:flex;flex-wrap:wrap;gap:8px 24px;font-size:16px}.sum b{font-size:19px}
 .df{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;padding:14px 20px;border-top:1px solid var(--line);position:sticky;bottom:0;background:var(--card)}
 #err{color:var(--red);flex-basis:100%;margin:0}
+.scan{background:var(--sea2);border-radius:12px;padding:14px 16px}.scan a{font-weight:600}.scan ul{margin:8px 0 0;padding-left:18px}.scan small{color:var(--muted)}
 @media(max-width:600px){.pay thead{display:none}.pay tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:6px;padding:8px 0;border-bottom:1px solid var(--line)}.pay td{border:0;padding:0}.pay td:nth-child(3){grid-column:1/3;grid-row:2}}
 </style>
 <dialog id="dlg" aria-labelledby="dt">
@@ -137,13 +138,14 @@ const firebaseConfig = {
 const DOMAIN = "duhoc-linnvu.web";
 // ===========================================
 
-const STAGES=[["tu-van","Tư vấn"],["hoc-tieng","Học tiếng"],["ho-so","Làm hồ sơ"],["nop-truong","Nộp trường"],["visa","Visa"],["da-bay","Đã bay"],["dung","Tạm dừng"]];
-const PROGRAMS=["Học tiếng (華語中心)","Hệ 1+4","Đại học","Thạc sĩ","Khác"];
-const DOCS=[["passport","Hộ chiếu"],["photo","Ảnh thẻ"],["diploma","Bằng tốt nghiệp"],["transcript","Học bạ / bảng điểm"],["translate","Dịch thuật"],["notary","Công chứng"],["legal","Hợp pháp hóa lãnh sự"],["finance","Chứng minh tài chính"],["health","Khám sức khỏe"],["tocfl","Chứng chỉ TOCFL"],["plan","Kế hoạch học tập (讀書計畫)"],["bio","Tự truyện (自傳)"],["rec","Thư giới thiệu"]];
+const STAGES=[["moi","Hồ sơ mới (web)"],["tu-van","Tư vấn"],["hoc-tieng","Học tiếng"],["ho-so","Làm hồ sơ"],["nop-truong","Nộp trường"],["visa","Visa"],["da-bay","Đã bay"],["dung","Tạm dừng"]];
+const PROGRAMS=["Học tiếng (華語中心)","Hệ 1+4","Đại học","Vừa học vừa làm","Thạc sĩ","Chưa biết, cần tư vấn","Khác"];
+const DOCS=[["passport","Hộ chiếu"],["photo","Ảnh thẻ"],["diploma","Bằng tốt nghiệp"],["transcript","Học bạ / bảng điểm"],["translate","Dịch thuật"],["notary","Công chứng"],["legal","Hợp pháp hóa lãnh sự"],["finance","Chứng minh tài chính"],["health","Khám sức khỏe"],["tocfl","Chứng chỉ TOCFL"],["englishCert","Chứng chỉ tiếng Anh"],["plan","Kế hoạch học tập (讀書計畫)"],["bio","Tự truyện (自傳)"],["rec","Thư giới thiệu"]];
 const RESULT=["","Đang chờ","Đậu","Trượt"];
 const TABS=[
- ["info","Thông tin",[["name","Họ và tên","text",1],["zh","Tên tiếng Trung","text"],["dob","Ngày sinh","date"],["phone","Điện thoại","tel"],["zalo","Zalo / Facebook","text"],["email","Email","email"],["home","Quê quán / địa chỉ","text"],["parent","Phụ huynh","text"],["parentPhone","SĐT phụ huynh","tel"],["stage","Giai đoạn","stage"],["source","Nguồn (ai giới thiệu)","text"],["notes","Ghi chú","area"]]],
- ["docs","Giấy tờ",[["docs","","docs"],["docNotes","Ghi chú giấy tờ","area"]]],
+ ["info","Thông tin",[["name","Họ và tên","text",1],["passportName","Tên theo hộ chiếu","text"],["zh","Tên tiếng Trung","text"],["dob","Ngày sinh","date"],["gender","Giới tính","text"],["phone","Điện thoại","tel"],["zalo","Zalo / Facebook","text"],["email","Email","email"],["cccd","CCCD","text"],["passportNo","Số hộ chiếu","text"],["home","Địa chỉ thường trú","text"],["parent","Phụ huynh","text"],["parentPhone","SĐT phụ huynh","tel"],["stage","Giai đoạn","stage"],["source","Nguồn (biết qua đâu)","text"],["notes","Ghi chú","area"]]],
+ ["edu","Học vấn",[["eduLevel","Trình độ cao nhất","text"],["eduSchool","Trường đã học","text"],["gradYear","Năm tốt nghiệp","text"],["gpa","Điểm trung bình","text"],["eduMajor","Ngành đã học","text"],["english","Tiếng Anh","text"],["chineseNote","Ghi chú tiếng Trung","text"],["region","Khu vực muốn học","text"],["budget","Ngân sách / năm","text"],["wish","Học sinh hỏi thêm","area"]]],
+ ["docs","Giấy tờ",[["files","","files"],["docs","","docs"],["docNotes","Ghi chú giấy tờ","area"]]],
  ["school","Trường",[["program","Hệ","program"],["school","Trường","text"],["major","Ngành / khoa","text"],["intake","Kỳ nhập học","text"],["tocflLv","Trình độ TOCFL","text"],["appDate","Ngày nộp hồ sơ trường","date"],["interview","Ngày phỏng vấn trường","date"],["result","Kết quả","result"],["admitDate","Ngày có giấy báo","date"],["school2","Trường dự phòng","text"]]],
  ["visa","Visa & bay",[["visaSubmit","Ngày nộp visa","date"],["visaInterview","Ngày phỏng vấn visa","date"],["visaResult","Kết quả visa","result"],["flight","Ngày bay","date"],["flightInfo","Chuyến bay / giờ bay","text"],["pickup","Người đón ở Đài Loan","text"],["visaNotes","Ghi chú","area"]]],
  ["fee","Học phí",[["fee","Tổng phí dịch vụ (đ)","money"],["pay","","pay"]]]];
@@ -173,8 +175,8 @@ function rows(){
   $("rows").innerHTML=v.map(s=>{const dc=docCount(s),d=debtOf(s),fee=+s.fee||0;return `<tr data-id="${esc(s.id)}" tabindex="0">
    <td data-l="Học sinh"><b>${esc(s.name)||"(chưa có tên)"}</b><small>${esc(s.phone)}${s.zh?" · "+esc(s.zh):""}</small></td>
    <td data-l="Hệ · Trường">${esc(s.program)}<small>${esc(s.school)}${s.result?" · "+esc(s.result):""}</small></td>
-   <td data-l="Giai đoạn"><span class="pill">${esc(stageName(s.stage))}</span></td>
-   <td data-l="Giấy tờ">${dc}/${DOCS.length}<div class="prog"><i style="width:${dc/DOCS.length*100}%"></i></div></td>
+   <td data-l="Giai đoạn"><span class="pill" ${s.stage==="moi"?'style="background:var(--sun);color:#2a2216"':""}>${esc(stageName(s.stage))}</span></td>
+   <td data-l="Giấy tờ">${dc}/${DOCS.length}${(s.files||[]).length?` <small>📎 ${(s.files||[]).length} file</small>`:""}<div class="prog"><i style="width:${dc/DOCS.length*100}%"></i></div></td>
    <td data-l="Visa · Bay">${esc(s.visaResult)||"—"}<small>${s.flight?"Bay "+vnDate(s.flight):""}</small></td>
    <td data-l="Học phí">${fee?(d?`<span class="debt">Nợ ${money(d)}</span>`:`<span class="paid">Đã đủ</span>`):"—"}<small>${fee?"Tổng "+money(fee):""}</small></td></tr>`}).join("");
   $("msg").textContent=!loaded?"Đang tải dữ liệu…":list.length?(v.length?"":"Không có học sinh nào khớp."):"Chưa có học sinh nào. Bấm “+ Thêm học sinh” để bắt đầu.";
@@ -184,6 +186,9 @@ function render(){stats();rows()}
 function field([k,l,t,req]){
   const v=draft[k]??"",id="f-"+k;
   if(t==="docs")return `<div class="full chk">${DOCS.map(([dk,dl])=>`<label><input type="checkbox" id="d-${dk}" data-doc="${dk}" ${draft.docs?.[dk]?"checked":""}>${dl}</label>`).join("")}</div>`;
+  if(t==="files"){const fl=(draft.files||[]).filter(f=>/^https:\/\/drive\.google\.com\//.test(f.url));const fo=/^https:\/\/drive\.google\.com\//.test(draft.driveFolder||"")?draft.driveFolder:"";
+    if(!fl.length&&!fo)return "";
+    return `<div class="full scan"><b>Hồ sơ scan học sinh gửi</b>${fo?` <a href="${esc(fo)}" target="_blank" rel="noopener">Mở thư mục Drive ↗</a>`:""}<ul>${fl.map(f=>`<li><a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.label)}</a> <small>${esc(f.name)}</small></li>`).join("")}</ul></div>`}
   if(t==="pay")return `<div class="full"><table class="pay"><thead><tr><th>Ngày</th><th>Số tiền (đ)</th><th>Ghi chú</th><th></th></tr></thead><tbody id="payrows">${(draft.pay||[]).map((p,i)=>`<tr><td><input type="date" id="p-d-${i}" data-p="${i}" data-k="d" value="${esc(p.d)}" aria-label="Ngày"></td><td><input inputmode="numeric" id="p-a-${i}" data-p="${i}" data-k="a" value="${esc(p.a)}" aria-label="Số tiền" placeholder="Số tiền"></td><td><input id="p-n-${i}" data-p="${i}" data-k="n" value="${esc(p.n)}" aria-label="Ghi chú" placeholder="Ghi chú (đợt 1, tiền cọc…)"></td><td><button type="button" data-rm="${i}" aria-label="Xóa dòng">✕</button></td></tr>`).join("")}</tbody></table>
    <p><button type="button" id="addpay">+ Thêm lần thu</button></p><div class="sum" id="sum"></div></div>`;
   let input;

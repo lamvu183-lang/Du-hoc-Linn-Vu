@@ -39,12 +39,12 @@ nav a{padding:8px 12px;border-radius:8px;text-decoration:none;font-weight:500;wh
 nav a:hover{background:#ffffff22}
 nav .cta{background:var(--sun);color:#14212e;font-weight:700}
 @media(max-width:860px){nav a:not(.cta){display:none}}
-@media(max-width:520px){nav{display:none}.logo{font-size:16px}}
+@media(max-width:520px){nav a:not(.cta){display:none}.logo{font-size:15px}nav .cta{padding:8px 10px;font-size:14px}}
 </style>
 <header><div class="wrap">
   <a class="logo" href="#top"><b>台</b>Du học Đài Loan cùng Linn Vu</a>
   <nav aria-label="Mục lục">
-    <a href="#he-hoc">Các hệ học</a><a href="#dich-vu">Dịch vụ</a><a href="#quy-trinh">Quy trình</a><a href="#linn">Về Linn</a><a class="cta" href="#lien-he">Tư vấn miễn phí</a>
+    <a href="#he-hoc">Các hệ học</a><a href="#dich-vu">Dịch vụ</a><a href="#quy-trinh">Quy trình</a><a href="#linn">Về Linn</a><a href="#hoi-dap">Hỏi đáp</a><a href="quan-ly/">Đăng nhập</a><a class="cta" href="dang-ky/">Đăng ký tư vấn</a>
   </nav>
 </div></header>
 
@@ -64,7 +64,7 @@ nav .cta{background:var(--sun);color:#14212e;font-weight:700}
     <p>Chọn trường, làm hồ sơ, viết kế hoạch học tập, xin visa và học tiếng Trung. Mình đi cùng em từ buổi tư vấn đầu tiên ở Việt Nam đến ngày em nhập học ở Đài Loan.</p>
     <div class="acts">
       <a class="btn red" href="https://zaloapp.com/qr/p/fwe9543sjn08" data-zalo>Nhắn Zalo tư vấn</a>
-      <a class="btn line" href="#he-hoc">Xem các hệ học</a>
+      <a class="btn line" href="dang-ky/">Đăng ký tư vấn ngay</a>
     </div>
   </div>
   <svg viewBox="0 0 560 380" role="img" aria-label="Minh họa: tòa Taipei 101, núi, đèn lồng và máy bay bay từ Việt Nam sang Đài Loan">
@@ -88,7 +88,7 @@ nav .cta{background:var(--sun);color:#14212e;font-weight:700}
 </div></section>
 
 <style>
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}
 .card .zh{display:block;color:var(--sea);font-size:20px;margin-bottom:6px}
 .card p{margin:0;color:var(--muted)}
@@ -104,6 +104,7 @@ nav .cta{background:var(--sun);color:#14212e;font-weight:700}
     <div class="card"><span class="zh">華語中心</span><h3>Học tiếng Trung</h3><p>Học tiếng tại trung tâm Hoa ngữ của các trường đại học. Hợp với em muốn sang trước để học tiếng, sau đó mới thi vào đại học.</p><span class="dur">Theo kỳ, 3 tháng một kỳ</span></div>
     <div class="card"><span class="zh">國際專修部</span><h3>Hệ 1+4</h3><p>1 năm học tiếng Trung dự bị tại trường, rồi học tiếp 4 năm đại học. Năm dự bị phải học tối thiểu 720 giờ tiếng Trung theo quy định của Bộ Giáo dục Đài Loan.</p><span class="dur">5 năm</span></div>
     <div class="card"><span class="zh">學士班</span><h3>Đại học</h3><p>Vào thẳng năm nhất. Nhiều trường xét chứng chỉ TOCFL, có khoa chỉ cần A2, có khoa yêu cầu B1 hoặc B2.</p><span class="dur">4 năm</span></div>
+    <div class="card"><span class="zh">產學合作專班</span><h3>Vừa học vừa làm</h3><p>Học đại học theo lớp hợp tác giữa trường và doanh nghiệp, có thời gian thực tập hưởng lương tại doanh nghiệp. Chỉ tiêu và điều kiện thay đổi theo từng năm, Linn sẽ báo khi có đợt tuyển.</p><span class="dur">4 năm</span></div>
     <div class="card"><span class="zh">碩士班</span><h3>Thạc sĩ</h3><p>Dành cho em đã tốt nghiệp đại học. Kế hoạch học tập và tự truyện là phần quyết định, Linn hướng dẫn em viết từng đoạn.</p><span class="dur">Thường 2 năm</span></div>
   </div>
 </div></section>
@@ -175,6 +176,45 @@ nav .cta{background:var(--sun);color:#14212e;font-weight:700}
 </div></section>
 
 <style>
+.why{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;list-style:none;margin:0;padding:0}
+.why li{border-top:3px solid var(--sun);padding-top:14px}.why b{display:block;font-size:18px;margin-bottom:6px}.why span{color:var(--muted)}
+.band{background:var(--sun);color:#2a2216;padding:48px 0}
+.band .wrap{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
+.band h2{margin:0}.band p{margin:6px 0 0}.band .btn{background:#2a2216;color:#fff}
+.faq details{border-bottom:1px solid var(--line);padding:16px 0}
+.faq summary{cursor:pointer;font-weight:700;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+.faq summary::after{content:"+";font-size:22px;line-height:1;color:var(--sea)}.faq details[open] summary::after{content:"−"}
+.faq p{color:var(--muted);margin:10px 0 0;max-width:780px}
+</style>
+<section id="vi-sao"><div class="wrap">
+  <h2>Vì sao chọn Linn?</h2>
+  <p class="sub">Một người theo em từ đầu đến cuối, không chuyển qua nhiều tay.</p>
+  <ul class="why">
+    <li><b>Từng là du học sinh</b><span>Linn đã tự đi con đường này: học tiếng, làm hồ sơ, học cử nhân rồi thạc sĩ ở Đài Loan.</span></li>
+    <li><b>Dạy tiếng Trung luôn</b><span>Em học TOCFL với chính người làm hồ sơ cho em, nên lộ trình học tiếng và lộ trình nộp trường khớp nhau.</span></li>
+    <li><b>Tư vấn 1 kèm 1</b><span>Mỗi hồ sơ được Linn trực tiếp xem, sửa kế hoạch học tập và tự truyện bằng tiếng Trung.</span></li>
+    <li><b>Biết hồ sơ đang ở đâu</b><span>Em và gia đình được báo từng bước: giấy tờ, nộp trường, kết quả, visa, ngày bay.</span></li>
+  </ul>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div><h2>Sẵn sàng bắt đầu hành trình du học?</h2><p>Điền phiếu khoảng 5 phút, Linn sẽ liên hệ tư vấn miễn phí.</p></div>
+  <a class="btn" href="dang-ky/">Điền hồ sơ ngay</a>
+</div></section>
+
+<section id="hoi-dap" class="faq"><div class="wrap">
+  <h2>Câu hỏi thường gặp</h2>
+  <p class="sub">Chưa thấy câu em cần? Nhắn Zalo cho Linn.</p>
+  <details><summary>Cần điều kiện gì để đi du học Đài Loan?</summary><p>Tối thiểu em cần tốt nghiệp THPT (đi hệ tiếng, 1+4, đại học) hoặc đại học (đi thạc sĩ), có hộ chiếu, lý lịch rõ ràng và gia đình chứng minh được tài chính. Điểm học bạ và trình độ tiếng Trung yêu cầu khác nhau theo từng trường, Linn sẽ xem hồ sơ cụ thể của em.</p></details>
+  <details><summary>Chi phí du học khoảng bao nhiêu?</summary><p>Chi phí gồm học phí, ký túc xá, sinh hoạt, vé máy bay, bảo hiểm và phí hồ sơ. Mức chênh lệch lớn giữa trường công và trường tư, giữa Đài Bắc và các tỉnh khác. Em điền phiếu đăng ký, Linn sẽ gửi bảng dự toán theo đúng trường và hệ em chọn.</p></details>
+  <details><summary>Có học bổng không?</summary><p>Có. Nhiều trường có học bổng giảm học phí hoặc ký túc xá cho sinh viên quốc tế, ngoài ra còn học bổng của chính phủ Đài Loan. Điều kiện thường xét theo điểm học tập và trình độ tiếng Trung, nên chứng chỉ TOCFL càng cao càng có lợi.</p></details>
+  <details><summary>Từ lúc làm hồ sơ đến lúc bay mất bao lâu?</summary><p>Thường từ 3 đến 6 tháng, tùy kỳ nhập học (tháng 2 hoặc tháng 9) và tốc độ chuẩn bị giấy tờ. Nên bắt đầu sớm để kịp học tiếng và thi TOCFL.</p></details>
+  <details><summary>Chưa biết tiếng Trung có đi được không?</summary><p>Được, nếu em đi hệ học tiếng hoặc hệ 1+4, năm đầu sẽ học tiếng tại trường. Với hệ đại học và thạc sĩ, phần lớn trường yêu cầu chứng chỉ TOCFL. Lớp tiếng Trung của Linn giúp học sinh mới bắt đầu thường đạt A1 sau khoảng 3 tháng.</p></details>
+  <details><summary>Sang Đài Loan có được đi làm thêm không?</summary><p>Sinh viên quốc tế được làm thêm khi có giấy phép lao động do Bộ Lao động Đài Loan cấp, trong năm học tối đa 20 giờ mỗi tuần. Linn sẽ hướng dẫn em xin giấy phép sau khi nhập học.</p></details>
+  <details><summary>Tư vấn có mất phí không?</summary><p>Tư vấn ban đầu hoàn toàn miễn phí. Khi em quyết định làm hồ sơ, Linn sẽ báo rõ từng khoản phí dịch vụ trước khi bắt đầu.</p></details>
+</div></section>
+
+<style>
 #lien-he .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:40px;align-items:center}
 .contact{list-style:none;padding:0;margin:0 0 24px;font-size:18px}
 .contact li{padding:10px 0;border-bottom:1px solid var(--line)}.contact span{display:inline-block;width:110px;color:var(--muted);font-size:15px}
@@ -191,7 +231,7 @@ nav .cta{background:var(--sun);color:#14212e;font-weight:700}
       <li><span>Zalo</span><a href="https://zaloapp.com/qr/p/fwe9543sjn08" data-zalo>Quét mã hoặc bấm để mở</a></li>
       <li><span>Luyện thi</span><a href="https://duhociec2023-art.github.io/TOCFL-CAT/">Web luyện thi TOCFL cho học sinh</a></li>
     </ul>
-    <a class="btn red" href="https://zaloapp.com/qr/p/fwe9543sjn08" data-zalo>Nhắn Zalo ngay</a>
+    <a class="btn red" href="dang-ky/">Điền phiếu đăng ký</a> <a class="btn line" href="https://zaloapp.com/qr/p/fwe9543sjn08">Nhắn Zalo</a>
   </div>
   <div class="qr"><img src="zalo-qr.png" alt="Mã QR Zalo của Linn Vu" width="240" height="240">Quét bằng Zalo</div>
 </div></section>
